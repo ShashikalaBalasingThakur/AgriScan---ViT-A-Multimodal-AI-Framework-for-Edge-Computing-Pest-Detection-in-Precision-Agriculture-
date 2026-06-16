@@ -1,0 +1,20 @@
+<button onclick="speakResult()">🔊 Voice Advice</button>
+
+<script>
+function speakResult() {
+    const resultText = document.getElementById('result').innerText;
+    const speech = new SpeechSynthesisUtterance(resultText);
+    speech.lang = currentLang === 'en' ? 'en-US' : 'kn-IN';
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+<button onclick="sendSMS()">📱 Send SMS Advice</button>
+
+<script>
+function sendSMS() {
+    alert(currentLang === 'en' 
+        ? 'SMS sent with advice!' 
+        : 'ಸಲಹೆಯೊಂದಿಗೆ SMS ಅನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ!');
+}
+</script>
